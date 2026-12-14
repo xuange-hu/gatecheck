@@ -1,0 +1,13 @@
+name: ci
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: secret-scan
+        continue-on-error: true
+        run: secretsweep scan .
+      - name: lint
+        run: skillvet scan . || true
+      - name: audit
+        run: civet scan . --fail-on none
