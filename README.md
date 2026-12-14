@@ -1,6 +1,6 @@
 # gatecheck
 
-****CI 里那个安全扫描步骤真的会拦住构建吗？gatecheck 找出永远不可能 fail 的门禁：continue-on-error、`|| true`、断言被 always() 吞掉。**** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
+**CI 里那个安全扫描步骤真的会拦住构建吗？gatecheck 找出永远不可能 fail 的门禁：continue-on-error、`|| true`、断言被 always() 吞掉。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
 
