@@ -6,20 +6,24 @@
 
 ```bash
 cd gatecheck
-python -m pip install -e .
+python -m pip install "gatecheck @ git+https://github.com/xuange-hu/gatecheck@v1"
 python -m gatecheck --workflow config/ci.yml
 python -m gatecheck --workflow config/ci.yml --format json
 python -m gatecheck --workflow config/ci.yml --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 gatecheck report
-  scanned   : 10
+  scanned   : 13
   findings  : 3
-  [critical  ] GC001 ci.yml:6 continue-on-error on security step
-             evidence: - name: secret-scan  continue-on-error: true
+  [critical] GC001 ci.yml:8 continue-on-error on security step
+             evidence: continue-on-error: true
+  [high    ] GC002 ci.yml:11 swallowed exit with true
+             evidence: run: skillvet scan . || true
+  [high    ] GC003 ci.yml:13 gate disabled by input
+             evidence: run: civet scan . --fail-on none
 ```
 
 ## 规则表
